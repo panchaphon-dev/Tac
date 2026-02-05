@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>BlackOps BB - สินค้าทั้งหมด</title>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <style>
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            margin-left: -125px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            font-size: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        #toast.show {
+            visibility: visible;
+            -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @-webkit-keyframes fadein {
+            from {
+                bottom: 0px;
+                opacity: 0;
+            }
+
+            to {
+                bottom: 30px;
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadein {
+            from {
+                bottom: 0px;
+                opacity: 0;
+            }
+
+            to {
+                bottom: 30px;
+                opacity: 1;
+            }
+        }
+
+        @-webkit-keyframes fadeout {
+            from {
+                bottom: 30px;
+                opacity: 1;
+            }
+
+            to {
+                bottom: 0px;
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeout {
+            from {
+                bottom: 30px;
+                opacity: 1;
+            }
+
+            to {
+                bottom: 0px;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-primary dark:text-white font-display">
+
+    <header class="flex items-center justify-between border-b border-[#e5e5e5] bg-white px-6 py-4 sticky top-0 z-50">
+        <div class="flex items-center gap-8">
+            <a class="flex items-center gap-2 group" href="index.html">
+                <div
+                    class="flex h-8 w-8 items-center justify-center rounded bg-primary text-white dark:bg-white dark:text-primary">
+                    <span class="material-symbols-outlined text-[20px]">target</span>
+                </div>
+                <h2 class="text-primary text-xl font-black uppercase group-hover:opacity-80 transition-opacity">BlackOps
+                    BB</h2>
+            </a>
+            <div class="relative inline-block text-left">
+                <button type="button" id="menu-button" onclick="toggleMenu()"
+                    class="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-[#333] rounded-lg text-sm font-bold hover:bg-gray-200 transition-all">
+                    <span class="material-symbols-outlined">menu</span>
+                    เมนูหลัก
+                    <span class="material-symbols-outlined text-xs transition-transform duration-200"
+                        id="menu-arrow">keyboard_arrow_down</span>
+                </button>
+
+                <div id="menu-dropdown"
+                    class="absolute left-0 mt-2 w-48 origin-top-left rounded-xl bg-white dark:bg-[#222] shadow-xl ring-1 ring-black ring-opacity-5 focus:outline-none hidden transition-all duration-200 z-[100] border border-gray-100 dark:border-gray-800 opacity-0 bg-opacity-0 scale-95 transform">
+                    <div class="py-2">
+                        <a href="index.html"
+                            class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#333]">
+                            <span class="material-symbols-outlined text-lg">home</span> หน้าหลัก
+                        </a>
+                        <a href="products.html"
+                            class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#333]">
+                            <span class="material-symbols-outlined text-lg">shopping_bag</span> สินค้า
+                        </a>
+                        <a href="about.html"
+                            class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#333]">
+                            <span class="material-symbols-outlined text-lg">info</span> เกี่ยวกับเรา
+                        </a>
+                        <a href="history.html"
+                            class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#333]">
+                            <span class="material-symbols-outlined text-lg">receipt_long</span> ประวัติการสั่งซื้อ
+                        </a>
+                        <a href="checkout.html"
+                            class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#333]">
+                            <span class="material-symbols-outlined text-lg">shopping_cart</span> ตะกร้าสินค้า
+                        </a>
+                        <div class="border-t border-gray-100 dark:border-gray-800 my-1"></div>
+                        <a href="https://www.facebook.com/phuthanes.redsanthia/" target="_blank"
+                            class="flex items-center gap-3 px-4 py-3 text-sm text-blue-600 hover:bg-gray-50 dark:hover:bg-[#333]">
+                            <span class="material-symbols-outlined text-lg">chat</span> ติดต่อเรา
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <script>
+                function toggleMenu() {
+                    const dropdown = document.getElementById('menu-dropdown');
+                    const arrow = document.getElementById('menu-arrow');
+
+                    if (dropdown.classList.contains('hidden')) {
+                        dropdown.classList.remove('hidden');
+                        setTimeout(() => {
+                            dropdown.classList.remove('opacity-0', 'bg-opacity-0', 'scale-95');
+                            dropdown.classList.add('opacity-100', 'scale-100');
+                        }, 10);
+                        arrow.classList.add('rotate-180');
+                    } else {
+                        dropdown.classList.remove('opacity-100', 'scale-100');
+                        dropdown.classList.add('opacity-0', 'bg-opacity-0', 'scale-95');
+                        arrow.classList.remove('rotate-180');
+                        setTimeout(() => {
+                            dropdown.classList.add('hidden');
+                        }, 200);
+                    }
+                }
+
+                document.addEventListener('click', function (event) {
+                    const isClickInside = document.getElementById('menu-button').contains(event.target) ||
+                        document.getElementById('menu-dropdown').contains(event.target);
+
+                    if (!isClickInside) {
+                        const dropdown = document.getElementById('menu-dropdown');
+                        const arrow = document.getElementById('menu-arrow');
+                        if (dropdown && !dropdown.classList.contains('hidden')) {
+                            dropdown.classList.remove('opacity-100', 'scale-100');
+                            dropdown.classList.add('opacity-0', 'bg-opacity-0', 'scale-95');
+                            arrow.classList.remove('rotate-180');
+                            setTimeout(() => {
+                                dropdown.classList.add('hidden');
+                            }, 200);
+                        }
+                    }
+                });
+            </script>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="checkout.html"
+                class="relative flex items-center justify-center rounded-lg size-10 bg-white border border-[#e5e5e5] hover:bg-gray-100">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span id="cart-badge"
+                    class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+            </a>
+            <a href="login.html"
+                class="flex items-center justify-center rounded-lg size-10 bg-primary text-white hover:bg-black shadow-md">
+                <span class="material-symbols-outlined">account_circle</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="py-8 px-4 md:px-10 lg:px-20 max-w-7xl mx-auto">
+        <div class="mb-8 border-b border-[#e5e5e5] pb-4">
+            <h1 class="text-4xl font-black mb-2">คลังแสง (Armory)</h1>
+            <p class="text-gray-500">รวบรวมอาวุธปืนยาว ปืนสั้น และอุปกรณ์เสริมระดับมืออาชีพ</p>
+        </div>
+
+        <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+            <button onclick="filterProducts('all')"
+                class="px-4 py-2 bg-primary text-white rounded-full text-sm font-bold whitespace-nowrap">ทั้งหมด</button>
+            <button onclick="filterProducts('rifle')"
+                class="px-4 py-2 bg-white border hover:bg-gray-100 rounded-full text-sm font-bold whitespace-nowrap">ปืนยาว
+                (Rifles)</button>
+            <button onclick="filterProducts('pistol')"
+                class="px-4 py-2 bg-white border hover:bg-gray-100 rounded-full text-sm font-bold whitespace-nowrap">ปืนสั้น
+                (Pistols)</button>
+            <button onclick="filterProducts('gear')"
+                class="px-4 py-2 bg-white border hover:bg-gray-100 rounded-full text-sm font-bold whitespace-nowrap">อุปกรณ์
+                (Gear)</button>
+        </div>
+
+        <div id="product-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        </div>
+    </main>
+
+    <div id="toast">เพิ่มสินค้าลงตะกร้าแล้ว!</div>
+
+    <script type="module">
+        import { initProductListener } from './assets/js/products-utils.js';
+
+        // 1. ข้อมูลสินค้า - Loaded dynamically
+        let products = [];
+
+        // Attach functions to window for inline onclick handlers
+        window.addToCart = addToCart;
+        window.filterProducts = filterProducts;
+
+        // 2. ฟังก์ชันแสดงสินค้า
+        function renderProducts(filter, searchQuery = '') {
+            const container = document.getElementById('product-container');
+            container.innerHTML = ''; // ล้างของเก่า
+
+            const searchLower = searchQuery ? searchQuery.toLowerCase() : '';
+
+            const filteredProducts = products.filter(product => {
+                // If search query is present, prioritize search
+                if (searchQuery) {
+                    return product.name.toLowerCase().includes(searchLower) ||
+                        (product.desc && product.desc.toLowerCase().includes(searchLower));
+                }
+                // Otherwise filter by category
+                return filter === 'all' || product.category === filter;
+            });
+
+            if (filteredProducts.length === 0) {
+                container.innerHTML = '<div class="col-span-full text-center py-10 text-gray-500">ไม่พบสินค้าที่คุณค้นหา</div>';
+                return;
+            }
+
+            filteredProducts.forEach(product => {
+                const card = `
+                <div class="group flex flex-col rounded-xl bg-white shadow-sm hover:shadow-xl transition-all border border-gray-200 overflow-hidden">
+                    <div class="relative w-full h-64 bg-gray-100 p-4">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="flex flex-col flex-1 p-5 gap-3">
+                        <div>
+                            <h3 class="text-lg font-bold text-primary group-hover:text-gray-700">${product.name}</h3>
+                            <p class="text-xs text-gray-500 mt-1 line-clamp-5">${product.desc}</p>
+                        </div>
+                        <div class="mt-auto">
+                            <p class="text-xl font-black text-primary">฿${product.price.toLocaleString()}</p>
+                            <button onclick="addToCart('${product.id}')" class="mt-3 w-full h-10 flex items-center justify-center gap-2 rounded-lg bg-primary text-white text-sm font-bold hover:bg-black transition-colors active:scale-95">
+                                <span class="material-symbols-outlined text-[18px]">shopping_cart</span> ใส่ตะกร้า
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // 3. ฟังก์ชันใส่ตะกร้า (บันทึกเช้า LocalStorage)
+        function addToCart(productId) {
+            // Note: products is now a global variable updated by listener
+            // Ideally should ensure string/number ID match
+            // Firestore IDs are strings, old IDs might be numbers.
+            const product = products.find(p => p.id == productId);
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            if (!product) {
+                console.error("Product not found for ID:", productId);
+                return;
+            }
+
+            // เช็คว่ามีของชิ้นนี้ในตะกร้าหรือยัง
+            const existingItem = cart.find(item => item.id == productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateBadge();
+            showToast();
+        }
+
+        // 4. อัปเดตตัวเลขสีแดงบนตะกร้า
+        function updateBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const badge = document.getElementById('cart-badge');
+            const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+
+            if (count > 0) {
+                badge.innerText = count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // 5. แจ้งเตือน Popup
+        function showToast() {
+            var x = document.getElementById("toast");
+            x.className = "show";
+            setTimeout(function () { x.className = x.className.replace("show", ""); }, 3000);
+        }
+
+        // 6. กรองสินค้า และ อัปเดตปุ่ม
+        function filterProducts(category, searchQuery = '') {
+            renderProducts(category, searchQuery);
+            updateFilterButtons(category);
+        }
+
+        function updateFilterButtons(category) {
+            const buttons = document.querySelectorAll('button[onclick^="filterProducts"]');
+            buttons.forEach(btn => {
+                const match = btn.getAttribute('onclick').match(/'([^']+)'/);
+                if (match) {
+                    const btnCat = match[1];
+                    if (btnCat === category) {
+                        btn.className = "px-4 py-2 bg-primary text-white rounded-full text-sm font-bold whitespace-nowrap";
+                    } else {
+                        btn.className = "px-4 py-2 bg-white border hover:bg-gray-100 rounded-full text-sm font-bold whitespace-nowrap";
+                    }
+                }
+            });
+        }
+
+        // เริ่มทำงานเมื่อเปิดหน้าเว็บ
+        document.addEventListener('DOMContentLoaded', () => {
+
+            initProductListener((newProducts) => {
+                products = newProducts;
+
+                // Re-run filter logic with new data
+                const urlParams = new URLSearchParams(window.location.search);
+                const search = urlParams.get('search');
+                const category = urlParams.get('category') || 'all';
+
+                if (search) {
+                    filterProducts('all', search);
+                } else {
+                    filterProducts(category);
+                }
+                updateBadge();
+            });
+
+            // Initial badge update (might correspond to empty cart if not loaded)
+            updateBadge();
+        });
+    </script>
+
+</body>
+
+</html>

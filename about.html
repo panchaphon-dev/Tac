@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html class="light" lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>เกี่ยวกับเรา - BlackOps BB</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-text-main dark:text-white transition-colors duration-200 flex flex-col min-h-screen">
+
+    <header
+        class="sticky top-0 z-50 w-full border-b border-[#e5e5e5] bg-white/90 backdrop-blur-md dark:border-[#333] dark:bg-[#191919]/90">
+        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-8">
+                <a class="flex items-center gap-2 group" href="index.html">
+                    <div
+                        class="flex h-8 w-8 items-center justify-center rounded bg-primary text-white dark:bg-white dark:text-primary">
+                        <span class="material-symbols-outlined text-[20px]">target</span>
+                    </div>
+                    <h1
+                        class="text-lg font-bold tracking-tight text-primary dark:text-white group-hover:opacity-80 transition-opacity uppercase">
+                        BlackOps BB</h1>
+                </a>
+                <div class="relative inline-block text-left">
+                    <button type="button" id="menu-button" onclick="toggleMenu()"
+                        class="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-[#333] rounded-lg text-sm font-bold hover:bg-gray-200 transition-all">
+                        <span class="material-symbols-outlined">menu</span>
+                        เมนูหลัก
+                        <span class="material-symbols-outlined text-xs transition-transform duration-200"
+                            id="menu-arrow">keyboard_arrow_down</span>
+                    </button>
+
+                    <div id="menu-dropdown"
+                        class="absolute left-0 mt-2 w-48 origin-top-left rounded-xl bg-white dark:bg-[#222] shadow-xl ring-1 ring-black ring-opacity-5 focus:outline-none hidden transition-all duration-200 z-[100] border border-gray-100 dark:border-gray-800 opacity-0 bg-opacity-0 scale-95 transform">
+                        <div class="py-2">
+                            <a href="index.html"
+                                class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#333]">
+                                <span class="material-symbols-outlined text-lg">home</span> หน้าหลัก
+                            </a>
+                            <a href="products.html"
+                                class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#333]">
+                                <span class="material-symbols-outlined text-lg">shopping_bag</span> สินค้า
+                            </a>
+                            <a href="about.html"
+                                class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#333]">
+                                <span class="material-symbols-outlined text-lg">info</span> เกี่ยวกับเรา
+                            </a>
+                            <a href="history.html"
+                                class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#333]">
+                                <span class="material-symbols-outlined text-lg">receipt_long</span>
+                                ประวัติการสั่งซื้อ
+                            </a>
+                            <a href="checkout.html"
+                                class="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-[#333]">
+                                <span class="material-symbols-outlined text-lg">shopping_cart</span> ตะกร้าสินค้า
+                            </a>
+                            <div class="border-t border-gray-100 dark:border-gray-800 my-1"></div>
+                            <a href="https://www.facebook.com/phuthanes.redsanthia/" target="_blank"
+                                class="flex items-center gap-3 px-4 py-3 text-sm text-blue-600 hover:bg-gray-50 dark:hover:bg-[#333]">
+                                <span class="material-symbols-outlined text-lg">chat</span> ติดต่อเรา
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    function toggleMenu() {
+                        const dropdown = document.getElementById('menu-dropdown');
+                        const arrow = document.getElementById('menu-arrow');
+
+                        if (dropdown.classList.contains('hidden')) {
+                            dropdown.classList.remove('hidden');
+                            setTimeout(() => {
+                                dropdown.classList.remove('opacity-0', 'bg-opacity-0', 'scale-95');
+                                dropdown.classList.add('opacity-100', 'scale-100');
+                            }, 10);
+                            arrow.classList.add('rotate-180');
+                        } else {
+                            dropdown.classList.remove('opacity-100', 'scale-100');
+                            dropdown.classList.add('opacity-0', 'bg-opacity-0', 'scale-95');
+                            arrow.classList.remove('rotate-180');
+                            setTimeout(() => {
+                                dropdown.classList.add('hidden');
+                            }, 200);
+                        }
+                    }
+
+                    document.addEventListener('click', function (event) {
+                        const isClickInside = document.getElementById('menu-button').contains(event.target) ||
+                            document.getElementById('menu-dropdown').contains(event.target);
+
+                        if (!isClickInside) {
+                            const dropdown = document.getElementById('menu-dropdown');
+                            const arrow = document.getElementById('menu-arrow');
+                            if (dropdown && !dropdown.classList.contains('hidden')) {
+                                dropdown.classList.remove('opacity-100', 'scale-100');
+                                dropdown.classList.add('opacity-0', 'bg-opacity-0', 'scale-95');
+                                arrow.classList.remove('rotate-180');
+                                setTimeout(() => {
+                                    dropdown.classList.add('hidden');
+                                }, 200);
+                            }
+                        }
+                    });
+                </script>
+            </div>
+            <div class="flex items-center gap-2" id="auth-buttons">
+                <a href="login.html"
+                    class="hidden lg:flex items-center justify-center h-9 px-4 rounded-lg text-sm font-bold text-primary hover:bg-[#f2f2f2] dark:text-white dark:hover:bg-[#333]">เข้าสู่ระบบ</a>
+                <a href="register.html"
+                    class="flex items-center justify-center h-9 px-4 rounded-lg bg-primary text-white text-sm font-bold hover:bg-primary/90 dark:bg-white dark:text-primary">สมัครสมาชิก</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <section class="relative bg-primary text-white py-24 overflow-hidden">
+            <div class="absolute inset-0 opacity-30">
+                <img src="https://images.unsplash.com/photo-1595590424283-b8f17842773f?q=80&w=1000"
+                    class="w-full h-full object-cover" alt="Background">
+            </div>
+            <div class="relative max-w-7xl mx-auto px-4 text-center z-10">
+                <span
+                    class="inline-block py-1 px-3 rounded-full bg-white/10 backdrop-blur-sm text-xs font-bold uppercase tracking-widest mb-4 border border-white/20">EST.
+                    2024</span>
+                <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase">BlackOps BB</h1>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto font-light">
+                    แหล่งรวมอุปกรณ์ Tactical และ BB Gun คุณภาพสูง <br class="hidden md:block">
+                    เราคัดสรรสินค้าด้วยประสบการณ์ เพื่อให้คุณพร้อมสำหรับทุกสนาม
+                </p>
+            </div>
+        </section>
+
+        <section class="py-20 bg-white dark:bg-[#191919]">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="text-4xl font-black text-primary dark:text-white mb-4 uppercase">
+                                ทำไมต้องเลือกเรา?</h2>
+                            <div class="h-1.5 w-20 bg-primary dark:bg-white"></div>
+                        </div>
+
+                        <p class="text-gray-600 dark:text-gray-400 text-lg leading-relaxed">
+                            ที่ <strong>BlackOps BB</strong> เราไม่ได้มองว่านี่คือแค่ของเล่น
+                            แต่คืออุปกรณ์ที่ต้องพึ่งพาได้ในสถานการณ์คับขัน
+                            สินค้าทุกชิ้นได้รับการตรวจสอบคุณภาพมาตรฐานสากล เพื่อให้มั่นใจในความปลอดภัยและความแม่นยำ
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <span
+                                    class="material-symbols-outlined text-primary dark:text-white p-2 bg-gray-100 dark:bg-[#333] rounded-lg">verified</span>
+                                <div>
+                                    <h3 class="font-bold dark:text-white text-lg">สินค้าคุณภาพพรีเมียม</h3>
+                                    <p class="text-sm text-gray-500 font-light">
+                                        คัดเฉพาะแบรนด์ชั้นนำที่นักเล่นทั่วโลกยอมรับ</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span
+                                    class="material-symbols-outlined text-primary dark:text-white p-2 bg-gray-100 dark:bg-[#333] rounded-lg">local_shipping</span>
+                                <div>
+                                    <h3 class="font-bold dark:text-white text-lg">จัดส่งไว ทั่วประเทศ</h3>
+                                    <p class="text-sm text-gray-500 font-light">แพ็คสินค้าแน่นหนา จัดส่งถึงมือภายใน 1-2
+                                        วันทำการ</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img src="https://images.unsplash.com/photo-1595590424283-b8f17842773f?q=80&w=500"
+                                class="rounded-2xl shadow-lg w-full h-64 object-cover" alt="Tactical Gear">
+                            <div class="p-6 bg-primary text-white rounded-2xl text-center">
+                                <p class="text-3xl font-black">500+</p>
+                                <p class="text-xs uppercase tracking-wider opacity-70">Products Available</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <div class="p-6 bg-gray-100 dark:bg-[#333] rounded-2xl text-center">
+                                <p class="text-3xl font-black text-primary dark:text-white">100%</p>
+                                <p class="text-xs uppercase tracking-wider text-gray-500">Satisfaction</p>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1584300305367-930438b43825?q=80&w=500"
+                                class="rounded-2xl shadow-lg w-full h-64 object-cover" alt="Airsoft Detail">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-50 dark:bg-[#151515] border-t border-gray-100 dark:border-gray-800">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2
+                    class="text-2xl font-black text-center mb-12 uppercase tracking-widest text-primary dark:text-white">
+                    Our Team / ผู้จัดทำเว็บไซต์</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                    <div
+                        class="bg-white dark:bg-[#222] rounded-3xl p-8 flex flex-col sm:flex-row items-center gap-6 shadow-sm border border-gray-100 dark:border-neutral-800 hover:shadow-md transition-shadow">
+                        <div class="relative">
+                            <div
+                                class="h-28 w-28 rounded-full overflow-hidden border-4 border-white dark:border-[#333] shadow-lg">
+                                <img src="https://scontent.fbkk13-1.fna.fbcdn.net/v/t39.30808-6/482191321_1802053520591265_2902979395997667734_n.jpg?_nc_cat=108&cb2=99be929b-a592a72f&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeGe_7CDv5T3ZPsyzNVEJW5YAIhybkSA3vMAiHJuRIDe8wTPhvYquWi14MxVVeihyDX0D5t1PR05tEML2wo9qy42&_nc_ohc=3ylTaqDDQ6cQ7kNvwH_7IMa&_nc_oc=AdlcCyM3XHOFdSGnfYOrfvVWKV8W2ML64L7cE__IOYnCLN2BiEfJQExf0A09ASbm4pA&_nc_zt=23&_nc_ht=scontent.fbkk13-1.fna&_nc_gid=-gtfR-jR_U8Z4ufRekmhUA&oh=00_AfqZkDgH-dwBE1NYRItw-p0G47UTwuZrqsStrb_oh_8X3g&oe=69655D49"
+                                    alt="ภูธเนศ" class="w-full h-full object-cover">
+                            </div>
+                            <div
+                                class="absolute bottom-1 right-1 h-6 w-6 bg-green-500 rounded-full border-2 border-white dark:border-[#222]">
+                            </div>
+                        </div>
+                        <div class="flex-1 text-center sm:text-left">
+                            <span
+                                class="text-[10px] font-bold uppercase tracking-widest text-primary/50 dark:text-gray-500">Developer
+                                & Founder</span>
+                            <h3 class="text-xl font-black text-primary dark:text-white uppercase tracking-tight">
+                                นายภูธเนศ เรดสันเทียะ ห้องที่9 เลขที่14</h3>
+                            <div class="mt-4 flex justify-center sm:justify-start gap-2">
+                                <a href="https://www.facebook.com/phuthanes.redsanthia/" target="_blank"
+                                    class="p-2 bg-blue-600 text-white rounded-lg hover:opacity-80 transition-all shadow-md"><span
+                                        class="material-symbols-outlined text-sm">chat</span> Facebook</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white dark:bg-[#222] rounded-3xl p-8 flex flex-col sm:flex-row items-center gap-6 shadow-sm border border-gray-100 dark:border-neutral-800 hover:shadow-md transition-shadow">
+                        <div class="relative">
+                            <div
+                                class="h-28 w-28 rounded-full overflow-hidden border-4 border-white dark:border-[#333] shadow-lg bg-gray-100 flex items-center justify-center">
+                                <img src="https://scontent.fbkk8-4.fna.fbcdn.net/v/t39.30808-6/597823530_740741422387688_5211325253051523267_n.jpg?_nc_cat=100&cb2=99be929b-a592a72f&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeH5I5_k_by-zfhqwe0ZiZn-40jSM6-iWaXjSNIzr6JZpVfoKs4lHnl6VwVkxYuvg84aWF-Oc0vYQ7uxCfwNZuow&_nc_ohc=r0UiNqVjXOwQ7kNvwGLVi0M&_nc_oc=AdkW_WnZ4gu3g1VvagBmm4t1QWncQC4BYb2BKaRpZ3UDBHm2fXfa86nmffampHiSayo&_nc_zt=23&_nc_ht=scontent.fbkk8-4.fna&_nc_gid=DRWWeAtCQGBeWeL5xTpdfQ&oh=00_Afo-dGZZqqq4m2i3khNCUdt_SW-Hv3GkS9DcUVZkfmJyUA&oe=69658485"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div
+                                class="absolute bottom-1 right-1 h-6 w-6 bg-green-500 rounded-full border-2 border-white dark:border-[#222]">
+                            </div>
+                        </div>
+                        <div class="flex-1 text-center sm:text-left">
+                            <span
+                                class="text-[10px] font-bold uppercase tracking-widest text-primary/50 dark:text-gray-500">Co-Developer</span>
+                            <h3 class="text-xl font-black text-primary dark:text-white uppercase tracking-tight">
+                                นายศตวรรษ ตอนกลาง ห้องที่9 เลขที่18</h3>
+                            <div class="mt-4 flex justify-center sm:justify-start gap-2">
+                                <a href="https://www.facebook.com/jo.save.869350" target="_blank"
+                                    class="p-2 bg-blue-600 text-white rounded-lg hover:opacity-80 transition-all shadow-md"><span
+                                        class="material-symbols-outlined text-sm">chat</span> Facebook</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div>
+        </div>
+        </section>
+    </main>
+
+    <footer class="bg-primary pt-12 pb-8 dark:bg-black border-t border-gray-800 mt-auto">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-4 text-center md:text-left">
+                <div class="md:col-span-2">
+                    <div class="flex items-center justify-center md:justify-start gap-2 mb-4">
+                        <span class="material-symbols-outlined text-white text-[24px]">target</span>
+                        <span class="text-xl font-bold text-white uppercase tracking-tight">BlackOps BB</span>
+                    </div>
+                    <p class="text-sm text-gray-400 font-light">แหล่งรวมอุปกรณ์บีบีกันและ Tactical Gear
+                        ครบวงจร<br>คัดสรรโดยผู้เล่น เพื่อผู้เล่นอย่างแท้จริง</p>
+                </div>
+                <div>
+                    <h3 class="mb-4 text-sm font-bold uppercase text-white tracking-widest">Shop Location</h3>
+                    <p class="text-sm text-gray-400 font-light">123 ถนนตัวอย่าง ตำบลในเมือง<br>อำเภอเมือง
+                        จังหวัดนครราชสีมา 30000</p>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-800 pt-8 text-center text-xs text-gray-500">
+                <p>© 2026 BlackOps BB Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { updateAuthUI } from './assets/js/auth-utils.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+        });
+    </script>
+
+</body>
+
+</html>
